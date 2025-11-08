@@ -41,13 +41,19 @@ return {
             end,
         })
 
+        local analyzers = {
+            "rust_analyzer"
+        }
+
+        if vim.fn.executable("go") == 1 then
+            table.insert(analyzers, "gopls")
+        end
+
+
         require("fidget").setup({})
         require("mason").setup()
         require("mason-lspconfig").setup({
-            ensure_installed = {
-                "rust_analyzer",
-                "gopls",
-            },
+            ensure_installed = analyzers,
             handlers = {
                 function(server_name) -- default handler (optional)
                     require("lspconfig")[server_name].setup {
