@@ -51,6 +51,36 @@ vim.api.nvim_create_autocmd(
         end
     })
 
+vim.api.nvim_create_autocmd("BufWritePost",
+    {
+        pattern = "CMakeLists.txt",
+        callback = function() 
+            print('ohi mark')
+            if vim.fn.executable("cmake") == 1 then
+                vim.notify("Running cmake -B build")
+                vim.fn.jobstart("cmake -B build",{
+                    on_exit = function(_, exit_code)
+                        if exit_code == 0 then
+                            vim.notify("cmake -B build done")
+                        else
+                            vim.notify("cmake -B build failed with code " .. exit_code, vim.log.levels.ERROR)
+                        end
+                    end,
+                    on_stdout = function(_, data)
+                        if data then
+                            print(table.concat(data, "\n"))
+                        end
+                    end,
+                    on_stderr = function(_, data)
+                        if data then
+                            print(table.concat(data, "\n"))
+                        end
+                    end
+                })
+            end
+        end
+    })
+
 os_name = vim.loop.os_uname().sysname
 
 if string.find(os_name, "Windows") then
