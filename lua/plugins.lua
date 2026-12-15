@@ -2,7 +2,7 @@ return {
     { 'RRethy/nvim-base16' },
     {
         'nvim-lualine/lualine.nvim',
-        dependencies = { 'nvim-web-devicons/nvim-web-devicons' },
+        dependencies = { 'nvim-tree/nvim-web-devicons' },
         opts = {}
     },
     {
@@ -11,14 +11,12 @@ return {
         config = function()
             local configs = require('nvim-treesitter.configs')
             configs.setup({
-                 ensure_installed = { "c", "lua", "vim", "help", "rust", "cpp", "go" },
+                 ensure_installed = { "c", "lua", "vim", "vimdoc", "rust", "cpp", "go" },
                  sync_install = false,
-                 ignore_install = { 'help' },
                  highlight = {
                    -- `false` will disable the whole extension
                     enable = true,
-                 },
-                 indent = { enable = true }
+                 }
             })
         end
     },
@@ -87,7 +85,7 @@ return {
                 panel = { enabled = false },
             })
         end
-    }[[--
+    }]]--
     --[[use {
         "zbirenbaum/copilot-cmp",
         after = { "copilot.lua" },

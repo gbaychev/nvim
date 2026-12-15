@@ -43,7 +43,7 @@ vim.api.nvim_create_autocmd(
 vim.api.nvim_create_autocmd(
     {'FileType'},
     {
-        pattern = "cpp,c,cppm,h",
+        pattern = {"cpp","c","cppm","h"},
         callback = function()
             vim.schedule(function ()
                 vim.api.nvim_buf_set_keymap(0, 'n', '<F6>', ':! cmake --build ./build<CR>', {expr = false})
@@ -55,10 +55,14 @@ vim.api.nvim_create_autocmd("BufWritePost",
     {
         pattern = "CMakeLists.txt",
         callback = function() 
-            print('ohi mark')
             if vim.fn.executable("cmake") == 1 then
-                vim.notify("Running cmake -B build")
-                vim.fn.jobstart("cmake -B build",{
+                -- Ninja + exported compile commands so clangd works (VS generator on Windows doesn't emit them)
+                local cmd = { "cmake", "-B", "build", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" }
+                if vim.fn.executable("ninja") == 1 then
+                    vim.list_extend(cmd, { "-G", "Ninja" })
+                end
+                vim.notify("Running " .. table.concat(cmd, " "))
+                vim.fn.jobstart(cmd, {
                     on_exit = function(_, exit_code)
                         if exit_code == 0 then
                             vim.notify("cmake -B build done")
@@ -81,9 +85,7 @@ vim.api.nvim_create_autocmd("BufWritePost",
         end
     })
 
-os_name = vim.loop.os_uname().sysname
-
-if string.find(os_name, "Windows") then
+if vim.fn.has("wsl") == 1 then
     vim.g.clipboard = {
                         name = 'WslClipboard',
                         copy = {
@@ -96,6 +98,9 @@ if string.find(os_name, "Windows") then
                         },
                         cache_enabled = false,
                      }
+end
+
+if vim.fn.has("win32") == 1 then
     vim.opt.guifont = "CaskaydiaCove NF:h11"
     vim.g.copilot_assume_mapped = true
 end

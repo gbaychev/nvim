@@ -42,25 +42,29 @@ return {
         })
 
         local analyzers = {
-            "rust_analyzer"
+            "rust_analyzer",
+            "clangd"
         }
+
+        vim.lsp.config("*", { capabilities = capabilities })
+
+        vim.lsp.config("clangd", {
+            cmd = {
+                "clangd",
+                "--experimental-modules-support",
+                "--compile-commands-dir=build",
+            }
+        })
 
         if vim.fn.executable("go") == 1 then
             table.insert(analyzers, "gopls")
         end
 
-
         require("fidget").setup({})
         require("mason").setup()
+        -- mason-lspconfig v2: installed servers are auto-enabled via vim.lsp.enable
         require("mason-lspconfig").setup({
             ensure_installed = analyzers,
-            handlers = {
-                function(server_name) -- default handler (optional)
-                    require("lspconfig")[server_name].setup {
-                        capabilities = capabilities
-                    }
-                end
-            }
         })
 
         cmp.setup({

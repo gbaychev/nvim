@@ -12,27 +12,16 @@ For windows clone under
  ~/AppData/Local
  ```
 
- ## Setup the addons via packer
+## Plugins
 
-Linux
+Plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim), which bootstraps itself on first start (needs `git` on `PATH`).
 
- ```
- git clone --depth 1 https://github.com/wbthomason/packer.nvim\
- ~/.local/share/nvim/site/pack/packer/start/packer.nvim
- ```
+### Windows prerequisites
 
- Windows 
-
- ```
- git clone https://github.com/wbthomason/packer.nvim "$env:LOCALAPPDATA\nvim-data\site\pack\packer\start\packer.nvim"
- ```
-
- Install the plugins from nvim:
-
- ```
- :PackerSync
- ```
- If you get an error message, when you first run `:PackerSync`, this is normal.
+* `git`
+* A C compiler for treesitter parsers (`zig`, `gcc`/`clang`, or MSVC from a Developer Prompt)
+* `ripgrep` and `fd` for telescope: `winget install BurntSushi.ripgrep.MSVC sharkdp.fd`
+* `cmake` + `ninja` so `compile_commands.json` gets generated for clangd
 
  ## Some notes about Windows
 
