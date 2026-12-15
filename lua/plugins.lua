@@ -6,17 +6,18 @@ return {
         opts = {}
     },
     {
+        -- requires nvim >= 0.12, tree-sitter-cli and a C compiler
         'nvim-treesitter/nvim-treesitter',
+        branch = 'main',
+        lazy = false,
         build = ':TSUpdate',
         config = function()
-            local configs = require('nvim-treesitter.configs')
-            configs.setup({
-                 ensure_installed = { "c", "lua", "vim", "vimdoc", "rust", "cpp", "go" },
-                 sync_install = false,
-                 highlight = {
-                   -- `false` will disable the whole extension
-                    enable = true,
-                 }
+            require('nvim-treesitter').install({ "c", "lua", "vim", "vimdoc", "rust", "cpp", "go" })
+            -- main no longer enables highlighting; start it for any filetype with an installed parser
+            vim.api.nvim_create_autocmd('FileType', {
+                callback = function(ev)
+                    pcall(vim.treesitter.start, ev.buf)
+                end,
             })
         end
     },

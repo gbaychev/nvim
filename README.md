@@ -14,12 +14,15 @@ For windows clone under
 
 ## Plugins
 
+Requires Neovim 0.12+.
+
 Plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim), which bootstraps itself on first start (needs `git` on `PATH`).
 
 ### Windows prerequisites
 
 * `git`
 * A C compiler for treesitter parsers (`zig`, `gcc`/`clang`, or MSVC from a Developer Prompt)
+* `tree-sitter-cli` 0.26.1+ for treesitter parsers (from a package manager, not npm)
 * `ripgrep` and `fd` for telescope: `winget install BurntSushi.ripgrep.MSVC sharkdp.fd`
 * `cmake` + `ninja` so `compile_commands.json` gets generated for clangd
 
