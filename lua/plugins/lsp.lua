@@ -51,8 +51,6 @@ return {
         vim.lsp.config("clangd", {
             cmd = {
                 "clangd",
-                "--experimental-modules-support",
-                "--compile-commands-dir=build",
             }
         })
 
