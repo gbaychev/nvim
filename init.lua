@@ -28,6 +28,7 @@ vim.api.nvim_set_keymap('n', '<C-n>', ':bnext<CR>', {expr = false} )
 vim.api.nvim_set_keymap('n', '<C-p>', ':bprevious<CR>', {expr = false} )
 vim.api.nvim_set_keymap('c', 'W', 'w', {expr = false, silent=true} )
 vim.api.nvim_set_keymap('c', 'Q', 'q', {expr = false, silent=true} )
+vim.api.nvim_set_keymap("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 
 vim.api.nvim_create_autocmd(
     {'FileType'},

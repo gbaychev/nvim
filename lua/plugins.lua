@@ -75,6 +75,34 @@ return {
                 desc = "Buffer Local Keymaps (which-key)",
             },
         },
+    },
+    {
+        "Vigemus/iron.nvim",
+        ft = "python",
+        config = function()
+            local common = require("iron.fts.common")
+            require("iron.core").setup({
+                config = {
+                    scratch_repl = true,
+                    repl_definition = {
+                        python = {
+                            command = { "uv", "run", "ipython", "--no-autoindent" },
+                            format = common.bracketed_paste_python,
+                            block_dividers = { "# %%", "#%%" },
+                        },
+                    },
+                    repl_open_cmd = require("iron.view").split.vertical.botright(0.4),
+                },
+                keymaps = {
+                    toggle_repl = "<leader>rr",
+                    send_code_block_and_move = "<leader>rc", -- run cell, jump to next
+                    send_line = "<leader>rl",
+                    visual_send = "<leader>rv",
+                    interrupt = "<leader>ri",
+                    exit = "<leader>rq",
+                },
+            })
+        end,
     }
     --[[use {
         "zbirenbaum/copilot.lua",
